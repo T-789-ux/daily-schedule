@@ -4,38 +4,38 @@
 <meta name="description" content="แอปตารางชีวิตประจำวัน ใช้ได้ตอนไม่มีเน็ต ข้อมูลอยู่ในเครื่องของคุณ">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#82c8f2">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ตารางชีวิต"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head><body>
 <header id="hero">
- <div class="top"><div><h1>ตารางชีวิต</h1><p id="date"></p></div><button id="today" type="button">วันนี้</button></div>
- <nav id="week" aria-label="เลือกวัน"></nav>
- <div id="dial"><svg id="ring" viewBox="0 0 320 320" role="img" aria-label="วงเวลา 24 ชั่วโมง"></svg><div id="mid"><span id="m1"></span><b id="m2"></b><span id="m3"></span></div></div>
- <p id="next"></p>
+ <div class="top"><div><h1 id="h"></h1><p id="date"></p></div><button id="today" type="button">กลับวันนี้</button></div>
+ <nav id="wk" aria-label="เลือกวัน"><button type="button" id="wp" aria-label="สัปดาห์ก่อน"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="week"></div><button type="button" id="wn" aria-label="สัปดาห์ถัดไป"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav>
 </header>
 <main>
  <section id="install" hidden><b>ติดตั้งลงหน้าจอโฮมก่อนเริ่มใส่ตาราง</b>
   <ol id="ios"><li>เปิดหน้านี้ใน Safari แล้วกดปุ่มแชร์</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม” แล้วกด “เพิ่ม”</li><li>เปิดจากไอคอน “ตารางชีวิต” ทุกครั้ง</li></ol>
   <button type="button" class="primary" id="ins" hidden>ติดตั้งแอป</button><button type="button" id="nah">ใช้ในเบราว์เซอร์ต่อ</button></section>
  <p id="state" role="status">กำลังเปิดตารางของคุณ</p>
- <div class="head"><h2 id="lh">กิจกรรม</h2><p id="count"></p></div>
+ <section id="now" hidden><p id="m1">ตอนนี้</p><h2 id="m2"></h2><p id="m3"></p><div id="bar"><u></u></div>
+  <button type="button" id="fin" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span></span></button><p id="next"></p></section>
+ <div class="head" id="lhead"><h2>ทั้งวัน</h2><p id="count"></p></div>
  <ul id="list"></ul>
- <section id="empty" hidden><p>วันนี้ยังไม่มีกิจกรรม เลือกแบบเริ่มต้นแล้วค่อยแก้เวลาให้ตรงกับชีวิตจริง หรือกดเพิ่มเองทีละอย่าง</p><div id="tpl"></div></section>
+ <section id="empty" hidden><p>ยังไม่มีอะไรในวันนี้ เลือกแบบที่ใกล้เคียงแล้วค่อยปรับเวลา หรือกด “เพิ่ม” เอง</p><div id="tpl"></div></section>
  <p id="mv"><button id="move" type="button" disabled>สำรองหรือย้ายข้อมูล</button></p>
 </main>
-<button id="add" class="primary" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>เพิ่มกิจกรรม</button>
+<button id="add" class="primary" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>เพิ่ม</button>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo" type="button">เลิกทำ</button></div>
 <dialog id="dlg" aria-labelledby="ft"><form id="f" novalidate>
  <div class="bar"><h2 id="ft"></h2><button type="button" id="close">ปิด</button></div>
  <label><span>ทำอะไร</span><input id="ti" type="text" maxlength="80" autocomplete="off" placeholder="เช่น อ่านหนังสือ"></label>
+ <div id="quick"></div>
  <div class="two"><label><span>เริ่ม</span><input id="st" type="time"></label><label><span>ถึง</span><input id="en" type="time"></label></div>
- <p id="dur" class="small"></p>
- <fieldset><legend>หมวด</legend><div class="chips" id="cats"></div></fieldset>
- <fieldset><legend>ทำเมื่อไร</legend><div class="chips h"><label><input type="radio" name="rep" id="r0" value="0"><span id="r0t"></span></label><label><input type="radio" name="rep" id="r1" value="1"><span>ทำซ้ำทุกสัปดาห์</span></label></div><div class="chips d" id="days"></div></fieldset>
- <label><span>โน้ต (ไม่ใส่ก็ได้)</span><textarea id="no" rows="2" maxlength="300"></textarea></label>
+ <fieldset><legend>นานเท่าไร</legend><div class="chips h" id="lens"></div><p id="dur" class="small"></p></fieldset>
+ <fieldset><legend>ทำวันไหน</legend><div class="chips h"><label><input type="radio" name="rep" id="r0"><span id="r0t"></span></label><label><input type="radio" name="rep" id="r1"><span>ทุกวัน</span></label><label><input type="radio" name="rep" id="r2"><span>จ.–ศ.</span></label><label><input type="radio" name="rep" id="r3"><span>เลือกวัน</span></label></div><div class="chips d" id="days"></div></fieldset>
+ <details id="more"><summary>หมวดและโน้ต<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div><div class="chips" id="cats" role="group" aria-label="หมวด"></div><label><span>โน้ต</span><textarea id="no" rows="2" maxlength="300"></textarea></label></div></details>
  <p id="err" role="alert" hidden></p>
  <button class="primary" type="submit">บันทึก</button>
  <div class="acts" id="acts"><button type="button" id="skip">ข้ามเฉพาะวันนี้</button><button type="button" id="del">ลบ</button></div>
