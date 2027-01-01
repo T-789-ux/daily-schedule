@@ -24,7 +24,7 @@
  <div class="head" id="lhead"><h2>ทั้งวัน</h2><p id="count"></p></div>
  <ul id="list"></ul>
  <section id="empty" hidden><p>ยังไม่มีอะไรในวันนี้ เลือกแบบที่ใกล้เคียงแล้วค่อยปรับเวลา หรือกด “เพิ่ม” เอง</p><div id="tpl"></div></section>
- <p id="mv"><button id="move" type="button" disabled>สำรองหรือย้ายข้อมูล</button></p>
+ <p id="mv"><button id="tmpl" type="button" disabled>เปลี่ยนแบบตาราง</button><button id="move" type="button" disabled>สำรองหรือย้ายข้อมูล</button></p>
 </main>
 <button id="add" class="primary" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>เพิ่ม</button>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo" type="button">เลิกทำ</button></div>
@@ -40,6 +40,12 @@
  <button class="primary" type="submit">บันทึก</button>
  <div class="acts" id="acts"><button type="button" id="skip">ข้ามเฉพาะวันนี้</button><button type="button" id="del">ลบ</button></div>
 </form></dialog>
+<dialog id="td9" aria-labelledby="tlt"><div class="pad">
+ <div class="bar"><h2 id="tlt"></h2><button type="button" id="tx">ปิด</button></div>
+ <div id="tl" class="tl"></div>
+ <div id="tp" hidden><ul id="td"></ul><p id="tn" class="small">ตารางที่ทำซ้ำทุกสัปดาห์ของเดิมจะหยุดตั้งแต่วันนี้ ส่วนรายการเฉพาะวันยังอยู่</p>
+ <button type="button" class="primary" id="tu"></button><div class="acts"><button type="button" id="te">ใส่เฉพาะวันที่ยังว่าง</button><button type="button" id="tb">ดูแบบอื่น</button></div></div>
+</div></dialog>
 <dialog id="mvd" aria-labelledby="mvt"><div class="pad">
  <div class="bar"><h2 id="mvt">สำรองหรือย้ายข้อมูล</h2><button type="button" id="mvx">ปิด</button></div>
  <p>คัดลอกตารางของคุณเป็นข้อความ เก็บไว้ในโน้ต หรือนำไปวางในแอปบนเครื่องอื่น</p>
