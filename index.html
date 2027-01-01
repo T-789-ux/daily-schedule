@@ -19,13 +19,12 @@
   <ol id="ios"><li>เปิดหน้านี้ใน Safari แล้วกดปุ่มแชร์</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม” แล้วกด “เพิ่ม”</li><li>เปิดจากไอคอน “ตารางชีวิต” ทุกครั้ง</li></ol>
   <button type="button" class="primary" id="ins" hidden>ติดตั้งแอป</button><button type="button" id="nah">ใช้ในเบราว์เซอร์ต่อ</button></section>
  <p id="state" role="status">กำลังเปิดตารางของคุณ</p>
- <section id="intro" hidden><b>ตั้งเวลาให้ตรงกับคุณ</b><p>บอกเวลาตื่น งาน และนอน แอปจัดทั้งสัปดาห์ให้</p><div class="acts"><button type="button" id="go">ตั้งเวลา</button><button type="button" id="later">ไว้ทีหลัง</button></div></section>
+ <section id="intro" hidden><b>ให้แต่ละวันไม่เหมือนกัน</b><p>กิจวัตรเหมือนกันทุกวัน แล้วเพิ่มสิ่งเฉพาะของแต่ละวัน</p><div class="acts"><button type="button" id="go">จัดตาราง</button><button type="button" id="later">ไว้ทีหลัง</button></div></section>
  <section id="now" hidden><p id="m1">ตอนนี้</p><h2 id="m2"></h2><p id="m3"></p><div id="bar"><u></u></div>
   <button type="button" id="fin" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span></span></button><p id="next"></p></section>
- <div class="head" id="lhead"><h2 id="lt">ทั้งวัน</h2><p id="count"></p></div>
- <ul id="list"></ul>
+ <div id="list"></div>
  <section id="empty" hidden><p>วันนี้ยังว่างทั้งวัน</p><button type="button" class="primary" id="begin">จัดตาราง 7 วันให้</button></section>
- <p id="mv"><button id="tmpl" type="button" disabled>ตั้งเวลาทั้งสัปดาห์</button><button id="move" type="button" disabled>สำรองหรือย้ายข้อมูล</button></p>
+ <p id="mv"><button id="tmpl" type="button" disabled>จัดตารางทั้งสัปดาห์</button><button id="move" type="button" disabled>สำรองหรือย้ายข้อมูล</button></p>
 </main>
 <button id="add" class="primary" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>เพิ่ม</button>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo" type="button">เลิกทำ</button></div>
@@ -42,11 +41,11 @@
  <div class="acts" id="acts"><button type="button" id="skip">ข้ามเฉพาะวันนี้</button><button type="button" id="del">ลบ</button></div>
 </form></dialog>
 <dialog id="sd" aria-labelledby="sdt"><form id="sf" novalidate>
- <div class="bar"><h2 id="sdt">ตั้งเวลาทั้งสัปดาห์</h2><button type="button" id="sx">ปิด</button></div>
- <p class="small">บอกแค่ 4 เวลานี้ แอปจัดมื้ออาหาร งานบ้าน ออกกำลังกาย และพักผ่อนให้ครบ 7 วัน</p>
- <div class="set"><label><span>ตื่น</span><input id="s1" type="time"></label><label><span>เริ่มงานหรือเรียน</span><input id="s2" type="time"></label><label><span>เลิก</span><input id="s3" type="time"></label><label><span>เข้านอน</span><input id="s4" type="time"></label></div>
+ <div class="bar"><h2 id="sdt">จัดตารางทั้งสัปดาห์</h2><button type="button" id="sx">ปิด</button></div>
+ <fieldset><legend>เหมือนกันทุกวัน</legend><div class="set"><label><span>ตื่น</span><input id="s1" type="time"></label><label><span>เข้านอน</span><input id="s4" type="time"></label><label><span>เริ่มงาน/เรียน</span><input id="s2" type="time"></label><label><span>เลิก</span><input id="s3" type="time"></label></div><p class="small">งานหรือเรียนเฉพาะ จ.–ศ. มื้ออาหารและการเดินทางแอปใส่ให้</p></fieldset>
+ <fieldset><legend>ต่างกันในแต่ละวัน</legend><div id="spd"></div><p class="small">มีหลายอย่างให้คั่นด้วยเครื่องหมาย , แอปหาเวลาว่างใส่ให้</p></fieldset>
  <p id="se" role="alert" hidden></p>
- <button class="primary" type="submit">จัดตารางให้เลย</button>
+ <button class="primary" type="submit">ใช้ตารางนี้</button>
  <p class="small">กิจกรรมที่คุณเพิ่มเองยังอยู่เหมือนเดิม</p>
 </form></dialog>
 <dialog id="mvd" aria-labelledby="mvt"><div class="pad">
