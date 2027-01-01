@@ -4,15 +4,24 @@ const DN=['อาทิตย์','จันทร์','อังคาร','พ
 const MN=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const CAT={work:['งาน/เรียน','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],food:['กินข้าว','M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 2-4 6-3 10h3'],body:['สุขภาพ','M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z'],home:['บ้าน/ธุระ','M4 11l8-7 8 7v9H4zM10 20v-6h4v6'],fun:['พักผ่อน','M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1a2.500 2.500 0 0 1 0 5h-1M9 3v3M13 3v3'],sleep:['นอน','M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z']};
 const icon=c=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${(CAT[c]||CAT.work)[1]}"/></svg>`;
-const WD=[1,2,3,4,5],WE=[0,6];
-const COMMON={n:'ตารางปกติ 7 วัน',s:'กิจวัตรหลักเหมือนกันทุกวัน บวกสิ่งที่ทำประจำของแต่ละวัน',d:[0,1,2,3,4,5,6],
- base:[['ทุกวัน','ตื่น 06:30 กินข้าว 3 มื้อ นอน 22:30'],['จ.–ศ.','งานหรือเรียน 09:00–17:00']],
- w:{1:'วางแผนสัปดาห์',2:'ออกกำลังกาย',3:'ซักผ้า',4:'ออกกำลังกาย',5:'ดูหนัง พักผ่อน',6:'งานบ้าน ซื้อของ เวลาของตัวเอง',0:'ออกกำลังกาย พักผ่อน เตรียมสัปดาห์ใหม่'},
- i:'ตื่นนอน อาบน้ำ|390|420|home|0123456;มื้อเช้า|420|450|food|0123456;มื้อเที่ยง|720|780|food|0123456;มื้อเย็น|1110|1155|food|0123456;เตรียมตัวนอน|1320|1350|home|0123456;นอน|1350|390|sleep|0123456;เดินทางไป|480|540|home|12345;งานหรือเรียนช่วงเช้า|540|720|work|12345;งานหรือเรียนช่วงบ่าย|780|1020|work|12345;เดินทางกลับ|1020|1080|home|12345;วางแผนสัปดาห์|1170|1200|work|1;ออกกำลังกาย|1170|1215|body|24;ซักผ้า|1170|1230|home|3;พักผ่อน|1230|1320|fun|01234;ดูหนัง พักผ่อน|1170|1290|fun|56;งานบ้าน|540|630|home|6;ซื้อของเข้าบ้าน|630|720|home|6;เวลาของตัวเอง|840|1020|fun|6;ออกกำลังกาย|480|540|body|0;พักผ่อนช่วงบ่าย|810|960|fun|0;เตรียมสัปดาห์ใหม่|1170|1215|home|0'};
-const TPL=[COMMON,
- {n:'วันทำงาน',s:'ตื่น 06:00 ทำงาน 09:00–18:00 นอน 22:30',d:WD,i:'ตื่นนอน อาบน้ำ|360|405|home;มื้อเช้า|405|435|food;เดินทางไปทำงาน|450|540|home;ทำงานช่วงเช้า|540|720|work;มื้อเที่ยง|720|780|food;ทำงานช่วงบ่าย|780|1080|work;เดินทางกลับ|1080|1140|home;มื้อเย็น|1140|1185|food;ออกกำลังกาย|1200|1240|body;เวลาของตัวเอง|1260|1350|fun;นอน|1350|360|sleep'},
- {n:'วันเรียน',s:'ตื่น 06:00 เรียน 08:00–16:00 นอน 22:00',d:WD,i:'ตื่นนอน อาบน้ำ|360|390|home;มื้อเช้า|390|420|food;เดินทางไปเรียน|420|480|home;เรียนช่วงเช้า|480|720|work;มื้อเที่ยง|720|780|food;เรียนช่วงบ่าย|780|960|work;ออกกำลังกาย|990|1050|body;มื้อเย็น|1080|1125|food;ทำการบ้าน อ่านหนังสือ|1140|1230|work;พักผ่อน|1230|1320|fun;นอน|1320|360|sleep'},
- {n:'วันหยุด',s:'ตื่น 08:00 งานบ้านช่วงเช้า บ่ายว่าง นอน 23:00',d:WE,i:'ตื่นนอน มื้อเช้า|480|540|food;งานบ้าน ซักผ้า|570|690|home;มื้อเที่ยง|720|780|food;เวลาของตัวเอง|840|1020|fun;ออกกำลังกาย|1020|1080|body;มื้อเย็น|1110|1170|food;วางแผนวันถัดไป|1260|1290|work;นอน|1380|480|sleep'}];
+const WD=[1,2,3,4,5],ALL=[0,1,2,3,4,5,6],BASE={wake:390,ws:540,we:1020,bed:1350};
+/* rows that earlier versions of the app filled in, so setting the week again replaces them and not a person's own activities */
+const OLD=new Set('งานบ้าน ซักผ้า|570|690;งานบ้าน|540|630;งานบ้านนิดหน่อย|630|690;งานหรือเรียน|600|720;งานหรือเรียนช่วงบ่าย|780|1020;งานหรือเรียนช่วงบ่าย|810|900;งานหรือเรียนช่วงบ่าย|810|960;งานหรือเรียนช่วงเช้า|540|720;งานอดิเรก|1200|1320;ซักผ้า|1170|1230;ซื้อของเข้าบ้าน|630|720;ดูซีรีส์|1230|1320;ดูหนัง พักผ่อน|1170|1290;ดูหนัง|1200|1320;ตื่นนอน มื้อเช้า|480|540;ตื่นนอน อาบน้ำ|360|390;ตื่นนอน อาบน้ำ|360|405;ตื่นนอน อาบน้ำ|390|420;ตื่นสบายๆ มื้อเช้า|480|540;ตื่นสาย มื้อเช้า|540|600;ทำการบ้าน อ่านหนังสือ|1140|1230;ทำงานช่วงบ่าย|780|1080;ทำงานช่วงเช้า|540|720;นอน|1320|360;นอน|1350|360;นอน|1350|390;นอน|1380|450;นอน|1380|480;นอน|1410|510;พักผ่อน งีบ|840|960;พักผ่อน|1230|1320;พักผ่อนช่วงบ่าย|810|960;ฟังเพลง พักผ่อน|1230|1320;มื้อเช้า|390|420;มื้อเช้า|405|435;มื้อเช้า|420|450;มื้อเที่ยง|720|780;มื้อเย็น|1080|1125;มื้อเย็น|1110|1155;มื้อเย็น|1110|1170;มื้อเย็น|1140|1185;ยืดเส้น โยคะ|1020|1065;วางแผนวันถัดไป|1260|1290;วางแผนสัปดาห์|1170|1200;ออกกำลังกาย|1020|1080;ออกกำลังกาย|1170|1215;ออกกำลังกาย|1200|1240;ออกกำลังกาย|480|540;ออกกำลังกาย|990|1050;ออกกำลังกายเบาๆ|1020|1065;ออกไปเที่ยว เดินตลาด|840|1020;อ่านหนังสือ|1230|1320;เจอเพื่อน มื้อเย็นนอกบ้าน|1080|1260;เดินทางกลับ|1020|1080;เดินทางกลับ|1080|1140;เดินทางไป|480|540;เดินทางไปทำงาน|450|540;เดินทางไปเรียน|420|480;เดินเล่น|1020|1065;เตรียมตัวนอน|1320|1350;เตรียมสัปดาห์ใหม่|1170|1215;เตรียมสัปดาห์ใหม่|1200|1230;เรียนช่วงบ่าย|780|960;เรียนช่วงเช้า|480|720;เวลาของตัวเอง|1260|1350;เวลาของตัวเอง|840|1020;ไปนั่งทำงานที่คาเฟ่|810|960'.split(';'));
+/* the whole week from four times: wake, work start, work end, bed */
+function plan({wake:w,ws,we,bed}){const E=bed<w?1440:bed,Q=E-30,D=Math.max(1110,we+90),o=[],m=Math.max(540,w+90);
+ const add=(title,a,b,cat,days,min=15)=>{ // later rows give way to the ones already placed
+  for(const y of o)if(y.days.some(d=>days.includes(d))&&a<(y.end||1440)&&b>y.start){if(y.start<=a)a=y.end||1440;else b=y.start}
+  if(b-a>=min)o.push({title,start:a,end:b%1440,cat,days})};
+ add('ตื่นนอน อาบน้ำ',w,w+30,'home',ALL);add('มื้อเช้า',w+30,Math.min(w+60,ws),'food',ALL);
+ if(ws<720&&we>780){add('งานหรือเรียนช่วงเช้า',ws,720,'work',WD);add('มื้อเที่ยง',720,780,'food',ALL);add('งานหรือเรียนช่วงบ่าย',780,we,'work',WD)}
+ else{add('งานหรือเรียน',ws,we,'work',WD);add('มื้อเที่ยง',720,780,'food',we<=720||ws>=780?ALL:[0,6])}
+ add('มื้อเย็น',D,Math.min(D+45,Q),'food',ALL);
+ add('เดินทางไป',Math.max(w+60,ws-60),ws,'home',WD);
+ add('เดินทางกลับ',we,Math.min(we+60,Q),'home',WD);
+ const e=D+60;add('วางแผนสัปดาห์',e,Math.min(e+30,Q),'work',[1]);add('ออกกำลังกาย',e,Math.min(e+45,Q),'body',[2,4]);add('ซักผ้า',e,Math.min(e+60,Q),'home',[3]);add('เตรียมสัปดาห์ใหม่',e,Math.min(e+45,Q),'home',[0]);add('ดูหนัง พักผ่อน',e,Math.min(e+120,Q),'fun',[5,6]);
+ add('พักผ่อน',e+60,Q,'fun',[0,1,2,3,4],30);
+ add('งานบ้าน',m,Math.min(m+90,720),'home',[6],30);add('ซื้อของเข้าบ้าน',m+90,720,'home',[6],30);add('เวลาของตัวเอง',840,1020,'fun',[6]);add('ออกกำลังกาย',w+90,Math.min(w+150,720),'body',[0],30);add('พักผ่อนช่วงบ่าย',810,960,'fun',[0]);
+ add('เตรียมตัวนอน',Q,E,'home',ALL);o.push({title:'นอน',start:bed,end:w,cat:'sleep',days:ALL});return o}
 const p2=n=>String(n).padStart(2,'0'),hm=m=>p2(Math.floor(m/60)%24)+':'+p2(m%60),mins=v=>{const a=/^(\d\d):(\d\d)/.exec(v);return a?a[1]*60+ +a[2]:null};
 const key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dt=k=>{const a=k.split('-');return new Date(+a[0],a[1]-1,+a[2])},shift=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return key(d)};
 const len=x=>(x.end-x.start+1440)%1440,span=m=>[m>=60?Math.floor(m/60)+' ชม.':'',m%60?m%60+' นาที':''].filter(Boolean).join(' ')||'0 นาที';
@@ -28,7 +37,8 @@ const say=t=>{$('state').hidden=!t;$('state').textContent=t||''};
 function localStore(){
  let d={items:{},marks:{}},cb;try{d=JSON.parse(localStorage.getItem('daily-schedule'))||d}catch{}
  const push=()=>{let ok=true;try{localStorage.setItem('daily-schedule',JSON.stringify(d))}catch{ok=false}cb();if(!ok)throw Error('full')};
- return{start(i,m){cb=()=>{i(Object.entries(d.items).map(([id,x])=>({...x,id})));m({...d.marks})};cb()},week(){},
+ let fresh=false;try{fresh=localStorage.getItem('daily-schedule')===null}catch{}
+ return{fresh,start(i,m){cb=()=>{i(Object.entries(d.items).map(([id,x])=>({...x,id})));m({...d.marks})};cb()},week(){},
   async put(id,x){d.items[id]=x;push()},async del(id){delete d.items[id];push()},
   marks:()=>d.marks,async setDay(k,m){d.marks[k]=m;push()},
   async mark(k,f,id,v){const o=d.marks[k]??={date:k,done:{},skip:{}};o[f]={...o[f],[id]:v};push()}}}
@@ -42,7 +52,7 @@ const body=x=>{const{id,...r}=x;return r};
 function current(){const n=nowM(),t=tk(),y=shift(t,-1);
  const c=live(t).filter(x=>n>=x.start&&n<x.start+len(x)).pop();if(c)return{x:c,k:t,left:c.start+len(c)-n};
  const o=live(y).filter(x=>n+1440<x.start+len(x)).pop();return o?{x:o,k:y,left:o.start+len(o)-1440-n}:null}
-let cur=null,strip='';
+let cur=null,strip='',openPast=false;
 const full=k=>{const d=dt(k);return`${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()+543}`};
 function drawWeek(){const t=tk(),W=$('week');if(t+sel===strip)return;const built=strip.startsWith(t);strip=t+sel;
  if(!built){const s0=shift(sunday(t),-28);let h='';
@@ -62,8 +72,9 @@ function render(){
   $('next').textContent=nx?`ต่อไป ${w}${hm(nx.start)} ${nx.title}`:''}
  const dn=A.filter(x=>m.done[x.id]).length;$('count').textContent=dn?`เสร็จ ${dn} จาก ${A.length}`:`${A.length} อย่าง`;
  $('lhead').hidden=!L.length;$('empty').hidden=!ready||!!L.length;
- let end=null,prev=null,h='';
- for(const x of L){const sk=m.skip[x.id],dne=!!m.done[x.id],id=esc(x.id);
+ const gone=isT?L.filter(x=>x.start+len(x)<=n):[],fold=gone.length>1;let end=null,prev=null,h=fold?`<li id="past"><button type="button" data-k="past" aria-expanded="${openPast}">ผ่านไปแล้ว ${gone.length} อย่าง<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></li>`:'';
+ $('lt').textContent=fold&&!openPast?'ต่อจากนี้':'ทั้งวัน';
+ for(const x of L){if(fold&&!openPast&&gone.includes(x))continue;const sk=m.skip[x.id],dne=!!m.done[x.id],id=esc(x.id);
   if(!sk&&end!==null&&x.start-end>=60)h+=`<li class="gap"><button type="button" data-k="g${end}" data-gap="${end},${x.start}" aria-label="เพิ่มกิจกรรมช่วงว่าง ${hm(end)}">ว่าง ${span(x.start-end)}</button></li>`;
   const ov=!sk&&end!==null&&x.start<end?prev:null;
   h+=`<li data-c="${esc(x.cat)}" class="${sk?'skip':''} ${dne?'done':''}"><button type="button" class="open" data-k="o${id}" data-id="${id}"><span class="ic">${icon(x.cat)}</span><span><b>${esc(x.title)}</b><small>${hm(x.start)} – ${hm(x.end)}</small>${x.note?`<small>${esc(x.note)}</small>`:''}${ov?`<small class="bad">เวลาซ้อนกับ ${esc(ov.title)}</small>`:''}</span></button>`+(sk?`<button type="button" data-k="s${id}" data-back="${id}">นำกลับ</button>`:`<button type="button" class="tick" data-k="t${id}" data-tick="${id}" aria-pressed="${dne}" aria-label="ทำ ${esc(x.title)} แล้ว"><span><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></button>`)+'</li>';
@@ -76,52 +87,51 @@ $('today').onclick=()=>go(tk());
 const page=n=>$('week').scrollBy({left:n*$('week').clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('wp').onclick=()=>page(-1);$('wn').onclick=()=>page(1);
 $('fin').onclick=()=>{if(cur)save(store.mark(cur.k,'done',cur.x.id,!mk(cur.k).done[cur.x.id]))};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b||!ready)return;const D=b.dataset;
+ if(D.k==='past'){openPast=!openPast;return render()}
  if(D.tick)save(store.mark(sel,'done',D.tick,!mk(sel).done[D.tick]));
  else if(D.back)save(store.mark(sel,'skip',D.back,false));
  else if(D.gap){const[a,z]=D.gap.split(',').map(Number);openForm(null,{start:a,end:Math.min(z,a+60)})}
  else if(D.id)openForm(items.find(x=>x.id===D.id))};
 
 /* ---------- starter days ---------- */
-const cards=TPL.map((t,i)=>`<button type="button" data-t="${i}"><b>${t.n}</b><span>${t.s}</span></button>`).join('');
-$('tpl').innerHTML=$('tl').innerHTML=cards;
-let pick=null;
-const repeats=()=>items.filter(x=>x.days&&(!x.until||x.until>=tk())),taken=d=>repeats().some(x=>x.days.includes(d));
-function preview(t){const w=dt(sel).getDay();pick={t,days:t.w||taken(w)?t.d:[...new Set([w,...t.d])].sort()};
- const busyD=pick.days.filter(taken),free=pick.days.length-busyD.length;
- $('tlt').textContent=t.n;$('tl').hidden=true;$('tp').hidden=false;
- $('td').innerHTML=t.w?[...t.base,...[1,2,3,4,5,6,0].map(d=>[DN[d],t.w[d]])].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join(''):`<li><b>${pick.days.map(d=>DS[d]).join(' ')}</b><span>${t.s}</span></li>`;
- $('tn').hidden=!busyD.length;$('tu').textContent=busyD.length?'ใช้แทนตารางประจำเดิม':'ใช้แบบนี้';$('te').hidden=!busyD.length||!free}
-function choose(){$('tlt').textContent='แบบตาราง';$('tl').hidden=false;$('tp').hidden=true}
-$('tpl').onclick=$('tl').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||!ready)return;preview(TPL[b.dataset.t]);if(!$('td9').open)$('td9').showModal()};
-$('tmpl').onclick=()=>{choose();$('td9').showModal()};$('tx').onclick=()=>$('td9').close();$('tb').onclick=choose;
-async function apply(replace){if(busy||!ready)return;const{t}=pick,now=tk(),days=replace?pick.days:pick.days.filter(d=>!taken(d)),undo=[],ops=[];
+const repeats=()=>items.filter(x=>x.days&&(!x.until||x.until>=tk()));
+function times(){const f=(re,k)=>{const a=repeats().filter(x=>re.test(x.title)).map(x=>x[k]);return a.length?a:null},b={...BASE},w=f(/^ตื่น/,'start'),a=f(/^(งานหรือเรียน|ทำงานช่วง|เรียนช่วง)/,'start'),z=f(/^(งานหรือเรียน|ทำงานช่วง|เรียนช่วง)/,'end'),n=f(/^นอน$/,'start');
+ if(w)b.wake=Math.min(...w);if(a)b.ws=Math.min(...a);if(z)b.we=Math.max(...z);if(n)b.bed=n[0];return b}
+const IDS={wake:'s1',ws:'s2',we:'s3',bed:'s4'};
+function setup(v){v=v||times();for(const k in IDS)$(IDS[k]).value=v[k]==null?'':hm(v[k]);$('se').hidden=true;if(!$('sd').open)$('sd').showModal();$('sx').focus()}
+$('tmpl').onclick=$('go').onclick=$('begin').onclick=()=>{if(ready)setup()};$('sx').onclick=()=>$('sd').close();
+const introOff=()=>{$('intro').hidden=true;try{localStorage.setItem('daily-schedule-intro','off')}catch{}};$('later').onclick=introOff;
+async function apply(v,quiet){const now=tk(),undo=[],ops=[];
  const put=(id,x)=>{const o=items.find(y=>y.id===id);undo.push(()=>o?store.put(id,body(o)):store.del(id));ops.push(()=>store.put(id,x))};
- if(replace)for(const x of repeats().filter(x=>x.days.some(d=>days.includes(d)))){const rest=x.days.filter(d=>!days.includes(d)),o=body(x);
-  if(!x.from||x.from<now){put(x.id,{...o,until:shift(now,-1)});if(rest.length)put(newId(),{...o,days:rest,from:now})}
-  else if(rest.length)put(x.id,{...o,days:rest});else{undo.push(()=>store.put(x.id,o));ops.push(()=>store.del(x.id))}}
- for(const row of t.i.split(';')){const[title,a,z,cat,own]=row.split('|'),ds=(own?[...own].map(Number):days).filter(d=>days.includes(d));
-  if(ds.length)put(newId(),{title,start:+a,end:+z,cat,days:ds,from:now,note:''})}
- busy=true;const back=()=>save(Promise.all(undo.map(f=>f()))),ok=await save(Promise.all(ops.map(f=>f())));busy=false;
- if(!ok){await back();return toast('ใส่แบบตารางไม่สำเร็จ ลองอีกครั้ง')}
- $('td9').close();if(sel<now)go(now);toast(`ใส่แบบ “${t.n}” แล้ว`,back)}
-$('tu').onclick=()=>apply(true);$('te').onclick=()=>apply(false);
+ for(const x of repeats().filter(x=>x.gen||OLD.has(`${x.title}|${x.start}|${x.end}`))){const o=body(x);
+  if(!x.from||x.from<now)put(x.id,{...o,until:shift(now,-1)});else{undo.push(()=>store.put(x.id,o));ops.push(()=>store.del(x.id))}}
+ for(const x of plan(v))put(newId(),{...x,from:now,note:'',gen:true});
+ const back=()=>save(Promise.all(undo.map(f=>f()))),ok=await save(Promise.all(ops.map(f=>f())));
+ if(quiet)return ok;if(!ok){await back();return false}
+ if(sel<now)go(now);toast('จัดตารางทั้งสัปดาห์แล้ว',back);return true}
+$('sf').onsubmit=async e=>{e.preventDefault();if(busy)return;const v={};for(const k in IDS)v[k]=mins($(IDS[k]).value);
+ const bad=t=>{$('se').textContent=t;$('se').hidden=false};
+ if(Object.values(v).includes(null))return bad('ใส่เวลาให้ครบทั้ง 4 ช่อง');if(v.wake>660||v.wake<180)return bad('เวลาตื่นต้องอยู่ระหว่าง 03:00 ถึง 11:00');
+ if(v.ws<v.wake+30)return bad('เวลาเริ่มงานต้องหลังตื่นอย่างน้อย 30 นาที');if(v.we<=v.ws)return bad('เวลาเลิกต้องอยู่หลังเวลาเริ่ม');
+ if((v.bed<v.wake?1440:v.bed)<v.we+60)return bad('เวลานอนต้องหลังเลิกงานอย่างน้อย 1 ชั่วโมง');
+ busy=true;const ok=await apply(v);busy=false;if(ok){$('sd').close();introOff()}else bad('บันทึกไม่สำเร็จ ลองอีกครั้ง')};
 
 /* ---------- form ---------- */
 $('cats').innerHTML=Object.keys(CAT).map(c=>`<label data-c="${c}"><input type="radio" name="cat" id="c-${c}" value="${c}"><span>${icon(c)}${CAT[c][0]}</span></label>`).join('');
-const QUICK=[['กินข้าว','food',60],['ทำงาน','work',120],['ออกกำลังกาย','body',60],['อ่านหนังสือ','work',60],['งานบ้าน','home',60],['พักผ่อน','fun',60],['เดินทาง','home',30],['นอน','sleep',480]],LENS=[30,60,90,120];
+const QUICK=[['กินข้าว','food',60],['ทำงาน','work',120],['ออกกำลังกาย','body',60],['อ่านหนังสือ','work',60],['งานบ้าน','home',60],['พักผ่อน','fun',60],['เดินทาง','home',30],['นอน','sleep',480]],LENS=[30,60,120];
 const guess=t=>/การบ้าน|หนังสือ|เรียน|งาน(?!บ้าน)|ประชุม/.test(t)?'work':/กิน|ข้าว|มื้อ|อาหาร|กาแฟ/.test(t)?'food':/วิ่ง|กำลัง|ฟิต|โยคะ|หมอ|ว่ายน้ำ|ยา/.test(t)?'body':/บ้าน|ซัก|ล้าง|อาบ|เดินทาง|ซื้อ|ตื่น|รับ|ส่ง/.test(t)?'home':/นอน/.test(t)?'sleep':/พัก|เกม|ดู|หนัง|เพลง|เล่น|เที่ยว/.test(t)?'fun':'work';
-let picked=false;
+let picked=false,custom=false;
 $('quick').innerHTML=QUICK.map((q,i)=>`<button type="button" data-c="${q[1]}" data-q="${i}">${icon(q[1])}${q[0]}</button>`).join('');
-$('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QUICK[b.dataset.q],a=mins($('st').value);$('ti').value=q[0];$('c-'+q[1]).checked=true;picked=true;if(a!==null)$('en').value=hm((a+q[2])%1440);sync();$('ti').dispatchEvent(new Event('change',{bubbles:true}))};
-$('lens').innerHTML=LENS.map(n=>`<label><input type="radio" name="len" id="l${n}" value="${n}"><span>${n===90?'1.5 ชม.':span(n)}</span></label>`).join('');
-$('lens').onchange=e=>{const a=mins($('st').value);if(a!==null)$('en').value=hm((a+ +e.target.value)%1440);sync()};
+$('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QUICK[b.dataset.q],a=mins($('st').value);$('ti').value=q[0];$('c-'+q[1]).checked=true;picked=true;custom=false;if(a!==null)$('en').value=hm((a+q[2])%1440);sync();$('ti').dispatchEvent(new Event('change',{bubbles:true}))};
+$('lens').innerHTML=LENS.map(n=>`<label><input type="radio" name="len" id="l${n}" value="${n}"><span>${span(n)}</span></label>`).join('')+'<label><input type="radio" name="len" id="lx" value="x"><span>อื่นๆ</span></label>';
+$('lens').onchange=e=>{custom=e.target.value==='x';if(custom){sync();return}const a=mins($('st').value);if(a!==null)$('en').value=hm((a+ +e.target.value)%1440);sync()};
 $('cats').onchange=()=>picked=true;$('ti').oninput=()=>{if(!picked&&$('ti').value.trim())$('c-'+guess($('ti').value)).checked=true};
 $('days').innerHTML=DS.map((d,i)=>`<label><input type="checkbox" id="d${i}" aria-label="วัน${DN[i]}"><span>${d}</span></label>`).join('');
 const vals=()=>({title:$('ti').value.trim(),start:mins($('st').value),end:mins($('en').value),cat:document.querySelector('[name=cat]:checked')?.value||'work',rep:!$('r0').checked,days:$('r1').checked?[0,1,2,3,4,5,6]:$('r2').checked?[...WD]:[0,1,2,3,4,5,6].filter(i=>$('d'+i).checked),note:$('no').value.trim()});
-function sync(){const v=vals();$('days').hidden=!$('r3').checked;const ln=v.start===null||v.end===null?-1:len(v);LENS.forEach(n=>$('l'+n).checked=n===ln);$('err').hidden=true;
- $('dur').textContent=v.start===null||v.end===null||v.start===v.end||LENS.includes(ln)&&v.end>v.start?'':'รวม '+span(ln)+(v.end<v.start?' ข้ามไปถึงวันถัดไป':'');$('dur').style.marginTop=$('dur').textContent?'8px':0}
+function sync(){const v=vals();$('days').hidden=!$('r3').checked;const ln=v.start===null||v.end===null?-1:len(v);const ot=custom||!LENS.includes(ln);LENS.forEach(n=>$('l'+n).checked=!ot&&n===ln);$('lx').checked=ot;$('enl').hidden=!ot;$('err').hidden=true;
+ $('dur').textContent=ln<=0?'':(ot?'รวม '+span(ln):'ถึง '+hm(v.end))+(v.end<v.start?' ของวันถัดไป':'');$('dur').style.marginTop=$('dur').textContent?'8px':0}
 function fill(v){$('ti').value=v.title||'';$('st').value=v.start==null?'':hm(v.start);$('en').value=v.end==null?'':hm(v.end);$('c-'+(CAT[v.cat]?v.cat:'work')).checked=true;$(!v.rep?'r0':v.days.length===7?'r1':String(v.days)===String(WD)?'r2':'r3').checked=true;for(let i=0;i<7;i++)$('d'+i).checked=v.days.includes(i);$('no').value=v.note||'';sync()}
-function openForm(x,pre,draft){edit=x||null;picked=!!x||!!draft;$('quick').hidden=!!x;$('more').open=!!x?.note;const d=dt(sel);
+function openForm(x,pre,draft){edit=x||null;custom=false;picked=!!x||!!draft;$('quick').hidden=!!x;$('more').open=!!x?.note;const d=dt(sel);
  if(!x&&!pre){const n=sel===tk()?Math.ceil(nowM()/30)*30%1440:540;pre={start:n,end:(n+60)%1440}}
  $('ft').textContent=x?'แก้กิจกรรม':'เพิ่มกิจกรรม';$('r0t').textContent=sel===tk()?'วันนี้':`วันที่ ${d.getDate()}`;
  $('acts').hidden=!x;$('skip').hidden=!x||!!x.date||!!mk(sel).skip[x.id];$('skip').textContent=sel===tk()?'ข้ามเฉพาะวันนี้':'ข้ามเฉพาะวันที่เลือก';
@@ -136,7 +146,7 @@ $('f').oninput=e=>{if(e.target!==$('st'))sync()};
 $('f').onsubmit=async e=>{e.preventDefault();if(busy)return;const v=vals(),bad=(t,i)=>{$('err').textContent=t;$('err').hidden=false;$(i).focus()};
  if(!v.title)return bad('ใส่ชื่อกิจกรรมก่อน','ti');if(v.start===null)return bad('ใส่เวลาเริ่ม','st');if(v.end===null)return bad('ใส่เวลาจบ','en');if(v.start===v.end)return bad('เวลาเริ่มกับเวลาจบต้องไม่ตรงกัน','en');if(v.rep&&!v.days.length)return bad('เลือกวันที่จะทำซ้ำอย่างน้อย 1 วัน','d0');
  const x={title:v.title,start:v.start,end:v.end,cat:v.cat,note:v.note};
- if(v.rep){x.days=v.days;x.from=edit?.from||(sel<tk()?sel:tk());if(edit?.until)x.until=edit.until}else x.date=edit?.date||sel;
+ if(v.rep){x.days=v.days;x.from=edit?.from||(sel<tk()?sel:tk());if(edit?.until)x.until=edit.until;if(edit?.gen)x.gen=true}else x.date=edit?.date||sel;
  busy=true;const ok=await save(store.put(edit?.id||newId(),x));busy=false;
  if(ok){$('dlg').close();toast('บันทึกแล้ว')}else bad('บันทึกไม่สำเร็จ ลองอีกครั้ง','ti')};
 $('del').onclick=async()=>{const x=edit;$('dlg').close();if(await save(store.del(x.id)))toast(`ลบ “${x.title}” ${x.date?'':'ทุกวัน'}แล้ว`,()=>save(store.put(x.id,body(x))))};
@@ -149,7 +159,7 @@ $('cp').onclick=async()=>{const t=JSON.stringify({app:'daily-schedule',v:1,items
 const okM=n=>Number.isInteger(n)&&n>=0&&n<1440,okK=k=>/^\d{4}-\d\d-\d\d$/.test(k),okI=i=>/^[\w-]{1,60}$/.test(i);
 function parse(t){const o=JSON.parse(t);if(o?.app!=='daily-schedule'||!Array.isArray(o.items))throw 0;
  const it=o.items.filter(x=>x&&okI(x.id)&&typeof x.title==='string'&&okM(x.start)&&okM(x.end)&&(okK(x.date)||Array.isArray(x.days))).map(x=>{const y={title:x.title.slice(0,80),start:x.start,end:x.end,cat:CAT[x.cat]?x.cat:'work',note:String(x.note||'').slice(0,300)};
-  if(okK(x.date))y.date=x.date;else{y.days=x.days.filter(d=>Number.isInteger(d)&&d>=0&&d<7);y.from=okK(x.from)?x.from:tk();if(okK(x.until))y.until=x.until}return[x.id,y]});
+  if(okK(x.date))y.date=x.date;else{y.days=x.days.filter(d=>Number.isInteger(d)&&d>=0&&d<7);y.from=okK(x.from)?x.from:tk();if(okK(x.until))y.until=x.until;if(x.gen===true)y.gen=true}return[x.id,y]});
  const flags=f=>Object.fromEntries(Object.entries(f||{}).filter(([i])=>okI(i)).map(([i,v])=>[i,!!v]));
  return{it,mk:Object.entries(o.marks||{}).filter(([k])=>okK(k)).map(([k,m])=>[k,{date:k,done:flags(m?.done),skip:flags(m?.skip)}])}}
 $('im').onclick=async()=>{let o;try{o=parse($('pa').value.trim())}catch{return $('mve').textContent='อ่านข้อมูลนี้ไม่ได้ ตรวจว่าคัดลอกมาครบทั้งข้อความ'}
@@ -163,8 +173,8 @@ setInterval(tickClock,5000);document.addEventListener('visibilitychange',()=>doc
 async function boot(h){
  if(h?.sel&&h.t===tk())sel=h.sel;let draft=h?.draft;render();
  slow=setTimeout(()=>say('เชื่อมต่อนานกว่าปกติ ตารางจะขึ้นเองเมื่อเชื่อมต่อได้'),10000);
- store=localStore();
- store.start(i=>{items=i;if(!ready){ready=true;clearTimeout(slow);$('add').disabled=$('move').disabled=$('tmpl').disabled=false;say('')}render();if(draft){const x=items.find(y=>y.id===draft.id);if(x||!draft.id)openForm(x,{},draft.v);draft=null}},m=>{marks=m;render()})}
+ store=localStore();const priv=false;
+ store.start(i=>{items=i;if(!ready){ready=true;let off=false;try{off=localStorage.getItem('daily-schedule-intro')==='off'}catch{}$('intro').hidden=off||priv&&!i.length;if(store.fresh){store.fresh=false;apply(BASE,true)}clearTimeout(slow);$('add').disabled=$('move').disabled=$('tmpl').disabled=false;say('')}render();if(draft){const x=items.find(y=>y.id===draft.id);if(x||!draft.id)openForm(x,{},draft.v);draft=null}},m=>{marks=m;render()})}
 boot();
 
 /* ---------- installing and working offline ---------- */
